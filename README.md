@@ -112,6 +112,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+Python 3.12에서 확인했다. 웹 배포(Streamlit Community Cloud)도 Python 3.12로 설정했다. 3.14 같은 최신 버전에서는 고정한 pandas·scikit-learn 버전의 설치 파일이 없어 설치가 오래 걸리거나 실패할 수 있다.
+
 브라우저에서 `http://localhost:8501`이 열린다. 시연에 필요한 모델(`model_v2.pkl`)과 설정값(`params.json`)이 모두 `code/demo/`에 들어 있어서, 원본 데이터 없이도 바로 실행할 수 있다.
 
 ## 폴더 구조
@@ -161,12 +163,15 @@ streamlit run app.py
 **1. 환경 준비**
 
 ```bash
-git clone https://github.com/a66227792-afk/Data-Visualization-for-Big-Data.git
-cd Data-Visualization-for-Big-Data
+git clone https://github.com/a66227792-afk/-Big-data-visualization-BodyFair-SizeRec.git
+cd ./-Big-data-visualization-BodyFair-SizeRec
 pip install -r requirements.txt
 ```
 
-검증한 버전: scikit-learn 1.6.1, lightgbm 4.6.0, pandas 2.2.3, numpy 2.4.6
+검증한 버전: Python 3.12~3.13, scikit-learn 1.6.1, lightgbm 4.6.0, pandas 2.2.3, numpy 2.4.6. Google Colab과 새로 만든 가상환경 두 곳에서 처음부터 실행해 같은 결과가 나오는 것을 확인했다.
+
+- `setuptools`: 한글 글꼴 패키지(koreanize-matplotlib)가 Python 3.12 이상에서 필요로 한다.
+- `openpyxl`: 결과표를 엑셀 파일로 저장할 때 쓴다.
 
 **2. 데이터 준비**
 
@@ -179,9 +184,10 @@ cd code
 jupyter nbconvert --to notebook --execute --inplace 01_preprocess_model_calibration_conformal.ipynb
 ```
 
-또는 Jupyter·Colab에서 `01_preprocess_model_calibration_conformal.ipynb`를 열어 위에서부터 순서대로 실행한다. 로컬에서는 레포 폴더를 자동으로 찾고, Colab에서는 첫 번째 셀의 `BASE`를 레포를 올린 드라이브 경로로 바꾸면 된다. 일반 노트북 CPU 기준으로 전체 실행에 몇 분 정도 걸린다.
+또는 Jupyter·Colab에서 `01_preprocess_model_calibration_conformal.ipynb`를 열어 위에서부터 순서대로 실행한다. 로컬에서는 레포 폴더를 자동으로 찾고, Colab에서는 첫 번째 셀의 `BASE`를 레포를 올린 드라이브 경로로 바꾸면 된다. 일반 노트북 CPU 기준으로 전체 실행에 1분이 채 걸리지 않는다.
 
-- 시드를 42로 고정했고 고객 분할 명단(`data/split_users.csv`)을 함께 제공하므로 논문과 같은 결과가 나온다.
+- 시드를 42로 고정했고 고객 분할 명단(`data/split_users.csv`)과 5-fold 배정(`data/train_folds.csv`)을 함께 제공하므로 어떤 컴퓨터에서도 논문과 같은 결과가 나온다.
+- fold 배정은 scikit-learn의 GroupKFold로 만들었는데, 리뷰 수가 같은 고객의 순서가 CPU 종류에 따라 달라질 수 있다. 그래서 노트북은 저장된 배정 파일을 읽어 쓰고, 파일이 없을 때만 새로 만든다.
 - 예측 확률은 `outputs/predictions/`에 저장된다. 다시 만들 수 있고 용량이 커서 레포에는 올리지 않았다.
 - 그림은 `visualization/figures/`에, 표는 `visualization/tables/`에 저장된다.
 - 마지막 7장에서 논문의 수치 18개를 저장된 결과로 다시 계산해 논문 값과 비교하고, `visualization/tables/paper_reproduction_check.csv`로 저장한다.
