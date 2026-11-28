@@ -1,6 +1,10 @@
-pandas==2.2.3
+# Python 3.11~3.13: 논문 실험과 같은 버전
+# Python 3.14 이상: 위 버전의 설치 파일이 없어 가장 가까운 버전 사용 (논문 수치 18개 모두 같게 재현됨을 확인)
+pandas==2.2.3; python_version < "3.14"
+pandas==2.3.3; python_version >= "3.14"
+scikit-learn==1.6.1; python_version < "3.14"
+scikit-learn==1.7.2; python_version >= "3.14"
 numpy==2.4.6
-scikit-learn==1.6.1
 lightgbm==4.6.0
 scipy
 matplotlib

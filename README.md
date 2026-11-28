@@ -49,7 +49,7 @@
 
 ### 2.3 확률 보정 결과
 
-전체 ECE는 0.149에서 0.003으로 줄었고, 체형별 ECE도 0.136~0.163에서 0.004~0.033으로 낮아졌다.
+전체 ECE는 0.149에서 0.003으로 줄었고, 체형별 ECE도 0.136\~0.163에서 0.004\~0.033으로 낮아졌다.
 
 | 보정 단계 | 전체 ECE | 체형별 ECE |
 | --- | --- | --- |
@@ -57,7 +57,7 @@
 | 사전확률 복원 | 0.006 | 0.005~0.030 |
 | 사전확률 복원 + TS | 0.003 | 0.004~0.033 |
 
-보정 전에는 예측 확률 60 ~ 87% 구간의 실제 정답률이 42 ~ 51%에 그쳤지만, 보정 후에는 신뢰도 곡선이 완전 보정 기준선에 가까워졌다.
+보정 전에는 예측 확률 60\~87% 구간의 실제 정답률이 42\~51%에 그쳤지만, 보정 후에는 신뢰도 곡선이 완전 보정 기준선에 가까워졌다.
 
 ![그림 1. 예측 확률 보정 전후의 신뢰도 곡선](visualization/figures/fig1_reliability_curve.png)
 
@@ -112,7 +112,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Python 3.12에서 확인했다. 웹 배포(Streamlit Community Cloud)도 Python 3.12로 설정했다. 3.14 같은 최신 버전에서는 고정한 pandas·scikit-learn 버전의 설치 파일이 없어 설치가 오래 걸리거나 실패할 수 있다.
+Python 3.12~3.14에서 실행을 확인했고, 웹 배포(Streamlit Community Cloud)는 Python 3.12로 설정했다. `requirements.txt`가 Python 버전에 맞는 pandas·scikit-learn 버전을 자동으로 고른다.
 
 브라우저에서 `http://localhost:8501`이 열린다. 시연에 필요한 모델(`model_v2.pkl`)과 설정값(`params.json`)이 모두 `code/demo/`에 들어 있어서, 원본 데이터 없이도 바로 실행할 수 있다.
 
@@ -168,8 +168,17 @@ cd ./-Big-data-visualization-BodyFair-SizeRec
 pip install -r requirements.txt
 ```
 
-검증한 버전: Python 3.12~3.13, scikit-learn 1.6.1, lightgbm 4.6.0, pandas 2.2.3, numpy 2.4.6. Google Colab과 새로 만든 가상환경 두 곳에서 처음부터 실행해 같은 결과가 나오는 것을 확인했다.
+검증한 환경: 아무것도 설치되지 않은 새 가상환경에서 `requirements.txt`만 설치하고 노트북을 처음부터 실행해, 아래 모든 경우에 모델 나무 수 64개와 논문 수치 18개 일치를 확인했다.
 
+| 환경 | pandas | scikit-learn | 결과 |
+| --- | --- | --- | --- |
+| Python 3.11 / 3.12 / 3.13 | 2.2.3 | 1.6.1 | 18개 중 18개 일치 |
+| Python 3.14 | 2.3.3 | 1.7.2 | 18개 중 18개 일치 |
+| Google Colab | 2.2.3 | 1.6.1 | 18개 중 18개 일치 |
+| CPU 스레드 1·2·4·8·16개 | 2.2.3 | 1.6.1 | 18개 중 18개 일치 |
+
+- Python 3.14에는 pandas 2.2.3, scikit-learn 1.6.1의 설치 파일이 없어서, `requirements.txt`가 Python 버전에 맞는 버전을 자동으로 고른다.
+- 공통: numpy 2.4.6, lightgbm 4.6.0
 - `setuptools`: 한글 글꼴 패키지(koreanize-matplotlib)가 Python 3.12 이상에서 필요로 한다.
 - `openpyxl`: 결과표를 엑셀 파일로 저장할 때 쓴다.
 
